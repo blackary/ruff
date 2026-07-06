@@ -331,6 +331,8 @@ pub enum KnownModule {
     #[strum(serialize = "struct", serialize = "_struct")]
     Struct,
     // Third-party modules
+    #[strum(serialize = "pydantic.config")]
+    PydanticConfig,
     #[strum(serialize = "pydantic.main")]
     PydanticMain,
 }
@@ -364,6 +366,7 @@ impl KnownModule {
             Self::Templatelib => "string.templatelib",
             Self::Numbers => "numbers",
             Self::Struct => "struct",
+            Self::PydanticConfig => "pydantic.config",
             Self::PydanticMain => "pydantic.main",
         }
     }
@@ -388,7 +391,7 @@ impl KnownModule {
     /// Return `true` if this module is provided by a supported third-party package.
     pub const fn is_third_party(self) -> bool {
         match self {
-            Self::PydanticMain => true,
+            Self::PydanticConfig | Self::PydanticMain => true,
             Self::Builtins
             | Self::Enum
             | Self::Types
